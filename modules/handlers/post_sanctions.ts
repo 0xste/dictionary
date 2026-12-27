@@ -5,7 +5,7 @@ import {formatErrorResponse} from "../utils/errors";
 const addressLookup: Map<string, Sanction> = new Map();
 
 sanctions.forEach(sanction => {
-  addressLookup.set(sanction.address, sanction);
+  addressLookup.set(sanction.address.toLowerCase(), sanction);
 });
 
 export default async function (request: ZuploRequest, context: ZuploContext) {
@@ -14,7 +14,7 @@ export default async function (request: ZuploRequest, context: ZuploContext) {
     return formatErrorResponse(context, request, 400, "address is a required field");
   }
 
-  let found = addressLookup.get(address)
+  let found = addressLookup.get(address.toLowerCase())
   if (found == undefined){
     return formatErrorResponse(context, request, 404, "sanction not found");
   }

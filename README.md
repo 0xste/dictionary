@@ -10,7 +10,7 @@ Reference data as an API, built on [Zuplo](https://zuplo.com/docs): blockchain c
 
 Lists take `page_number` and `page_size`. Requests are limited to 60 a minute per IP.
 
-**Do not rely on the sanctions check for compliance.** The data is a fixed copy, and addresses are matched exactly, including capital letters.
+**Do not rely on the sanctions check for compliance.** The data is a fixed copy, and an address with several entries returns only one of them. Capital letters are ignored.
 
 ## Running it
 Node 24. `npm ci`, then `npm run dev` and open http://localhost:9000.
