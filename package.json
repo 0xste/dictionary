@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "zup dev",
     "test": "zup test",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "zuplo": "6.5.13"
