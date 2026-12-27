@@ -1,29 +1,21 @@
-## Zuplo API
+# dictionary
 
-This is a Zuplo API that was created with
-[`create-zuplo-api`](https://zuplo.com/docs).
+Reference data as an API, built on [Zuplo](https://zuplo.com/docs): blockchain chain IDs, ISO 3166-1 country codes and OFAC-sanctioned crypto addresses.
 
-## Getting Started
+| Route | Returns |
+|---|---|
+| `GET /v1/chains` | chains; filter by `id`, `protocol` or `network` |
+| `GET /v1/country-codes` | countries; filter by `alpha2_code`, `alpha3_code`, `numeric_code`, `full_name` or `short_name` |
+| `POST /v1/sanctions/{address}/check` | the sanction for an address, or 404 |
 
-First, run the development server:
+Lists take `page_number` and `page_size`. Requests are limited to 60 a minute per IP.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-```
+**Do not rely on the sanctions check for compliance.** The data is a fixed copy, and addresses are matched exactly, including capital letters.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the
-result.
+## Running it
+Node 24. `npm ci`, then `npm run dev` and open http://localhost:9000.
 
-You can start editing the API by modifying `config/routes.oas.json`. The dev
-server will automatically reload the API with your changes.
+`npm run test:unit` and `npm run typecheck` run what CI runs. A merge to `main` deploys.
 
-## Learn More
-
-To learn more about Zuplo, you can visit the
-[Zuplo documentation](https://zuplo.com/docs).
-
-To connect with the community join [Discord](https://discord.zuplo.com).
+## Licence
+[Apache-2.0](LICENSE)
