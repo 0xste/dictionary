@@ -12,7 +12,7 @@ export default async function (request: ZuploRequest, context: ZuploContext) {
   let address = request.params["address"]
   if (address === ''){
     return formatErrorResponse(context, request, 400, "address is a required field");
-  }  
+  }
 
   let found = addressLookup.get(address)
   if (found == undefined){
