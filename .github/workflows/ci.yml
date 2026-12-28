@@ -31,3 +31,4 @@ jobs:
           pipx run --spec "$PRE_COMMIT" pre-commit run --hook-stage commit-msg --commit-msg-filename "$RUNNER_TEMP/title"
       - run: npm ci --ignore-scripts
       - run: npm run typecheck
+      - run: npm run test:unit
