@@ -7,12 +7,12 @@ const networkLookup: Map<string, Chain[]> = new Map();
 
 chains.forEach(chain => {
   chainIdLookup.set(chain.chain_id.toLowerCase(), chain);
-  
+
   if (!protocolLookup.has(chain.protocol.toLowerCase())) {
     protocolLookup.set(chain.protocol.toLowerCase(), []);
   }
   protocolLookup.get(chain.protocol.toLowerCase())!.push(chain);
-  
+
   if (!networkLookup.has(chain.network.toLowerCase())) {
     networkLookup.set(chain.network.toLowerCase(), []);
   }
@@ -21,7 +21,7 @@ chains.forEach(chain => {
 
 export default async function (request: ZuploRequest, context: ZuploContext) {
   const { id, protocol, network } = request.query;
-  
+
   let results: Chain[] = [];
 
   if (id) {
