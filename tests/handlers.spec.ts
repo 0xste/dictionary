@@ -46,6 +46,14 @@ describe("sanctions", () => {
     expect(res).toMatchObject({ address: listed });
   });
 
+  it("ignores capital letters", async () => {
+    const listed = sanctions.find((s) => s.address.startsWith("0x") && s.address !== s.address.toLowerCase())!.address;
+    for (const address of [listed.toLowerCase(), listed.toUpperCase()]) {
+      const res = await postSanctions(request({}, { address }), context);
+      expect(res).toMatchObject({ address: listed });
+    }
+  });
+
   it("answers 404 for an address that is not listed", async () => {
     const res = (await postSanctions(request({}, { address: "nope" }), context)) as Response;
     expect(res.status).toBe(404);
